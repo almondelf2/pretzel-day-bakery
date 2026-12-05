@@ -1,7 +1,7 @@
 # 🥨 Pretzel Day Bakery
 
 [![Live Demo](https://img.shields.io/badge/Demo-Live%20on%20GitHub%20Pages-brightgreen?logo=github)](https://almondelf2.github.io/pretzel-day-bakery/)
-[![React](https://img.shields.io/badge/React-18%2B-blue?logo=react)](https://react.dev/)
+[![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-Bundler-purple?logo=vite)](https://vitejs.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
@@ -25,14 +25,14 @@ Experience the fresh pretzels in production:
 ## ✨ Features
 
 - **🥨 Comprehensive Pretzel Catalog:** Explore Classic Pretzels, Sweet Glazed & Cinnamon Twists, Savory Cheese options, and Signature Dips (beer cheese, sweet caramel, spicy mustard).
-- **🛒 Dynamic Cart Experience:** Real-time in-memory session cart with item counter, quantity controls, and subtotal calculation.
+- **🛒 Dynamic Cart Experience:** Demo cart with item counter, quantity controls and subtotal, saved in `localStorage` so it survives a refresh.
 - **🌍 Full Multilingual Support (i18n):**
   - Languages: **English**, **French (Français)**, and **Arabic (العربية)**.
   - Automatic bidirectional layout switching (**LTR & RTL**) synced with the document root.
 - **🏆 Scranton Lore & Dundie Awards:** Themed branding, Dundie awards hero presentation, and Scranton team profiles featuring Stanley Hudson, Pam Beesly, Kevin Malone, and William Buttlicker.
 - **📍 Interactive Bakery Locator:** Scranton store hours, contact details, and Leaflet map integration for directions.
 - **⚡ Fast & Modern Architecture:** Instant page transitions powered by Vite and Wouter client-side routing.
-- **🚀 Automated CI/CD:** Fully automated builds and zero-downtime deployments to GitHub Pages via GitHub Actions on every push.
+- **🚀 Automated CI/CD:** Type-checked builds on every pull request and automatic GitHub Pages deploys on every push to `prod`.
 
 ---
 
@@ -81,7 +81,7 @@ pretzel-day-bakery/
 
 ### Prerequisites
 * **Node.js:** v20+ or v22+
-* **pnpm:** v9+ (`npm install -g pnpm`)
+* **pnpm:** v10 — the exact version is pinned in `package.json` (`packageManager`), so `corepack enable` picks it up automatically
 
 ### 1. Clone the repository
 ```bash
@@ -109,12 +109,19 @@ pnpm --filter @workspace/kanz-bakery run build
 
 ## 🚢 Deployment
 
-Deployments are 100% automated! Whenever changes are pushed to the `prod` branch, the `.github/workflows/deploy.yml` workflow:
-1. Installs project dependencies using `pnpm`.
-2. Compiles the TypeScript and Vite assets for the subpath `/pretzel-day-bakery/`.
-3. Uploads and deploys the static bundle to **GitHub Pages**.
+Deployments are automated by `.github/workflows/deploy.yml`:
+
+- **Pull requests into `prod`:** install, type-check and build only (no deploy).
+- **Pushes to `prod`:**
+  1. Installs dependencies with the pinned `pnpm` version.
+  2. Type-checks and builds the Vite app for the subpath `/pretzel-day-bakery/`.
+  3. Uploads and deploys the static bundle to **GitHub Pages**.
+
+GitHub Pages has no SPA rewrites, so the build also writes `dist/public/404.html` (a copy of `index.html`). That lets deep links such as `/pretzel-day-bakery/menu/56` load the app instead of GitHub's 404 page.
 
 ---
 
 ## 📜 License
 This project is open source and available under the [MIT License](LICENSE).
+
+*Pretzel Day Bakery is a fan project inspired by* The Office. *It is not affiliated with or endorsed by NBCUniversal.*
