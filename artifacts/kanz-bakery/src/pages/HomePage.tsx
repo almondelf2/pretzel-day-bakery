@@ -30,17 +30,17 @@ export default function HomePage() {
                 {t('home.hero.subtitle')}
               </p>
               <div className="flex flex-wrap gap-3 sm:gap-4">
-                <Link href="/menu">
-                  <Button size="lg" className="group" data-testid="button-view-menu">
+                <Button asChild size="lg" className="group" data-testid="button-view-menu">
+                  <Link href="/menu">
                     {t('home.hero.viewMenu')}
                     <ChevronRight className="ms-2 w-4 h-4 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
-                <Link href="/order">
-                  <Button size="lg" variant="outline" data-testid="button-place-order">
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" data-testid="button-place-order">
+                  <Link href="/order">
                     {t('home.hero.placeOrder')}
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
 
@@ -156,12 +156,12 @@ export default function HomePage() {
           )}
 
           <div className="text-center mt-10 sm:mt-12">
-            <Link href="/menu">
-              <Button variant="outline" size="lg" className="group" data-testid="button-browse-menu">
+            <Button asChild variant="outline" size="lg" className="group" data-testid="button-browse-menu">
+              <Link href="/menu">
                 {t('home.featured.browseMenu')}
                 <ChevronRight className="ms-2 w-4 h-4 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-transform" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -217,12 +217,12 @@ export default function HomePage() {
               <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
                 {t('home.cta.subtitle')}
               </p>
-              <Link href="/order">
-                <Button size="lg" className="group" data-testid="button-cta-order">
+              <Button asChild size="lg" className="group" data-testid="button-cta-order">
+                <Link href="/order">
                   {t('home.cta.button')}
                   <ChevronRight className="ms-2 w-4 h-4 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 transition-transform" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </CardContent>
           </Card>
         </div>

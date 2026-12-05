@@ -4,7 +4,8 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Phone, Clock, ExternalLink, MapPin, Navigation } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { badgeVariants } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
 // ---------------------------------------------------------------------------
@@ -174,21 +175,28 @@ export default function FindUsPage() {
                   >
                     {/* Header row */}
                     <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="flex items-start gap-3">
-                        <div className={`mt-0.5 w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-sm font-bold transition-colors ${
+                      {/* Keyboard/screen-reader target for selecting this branch on the map */}
+                      <button
+                        type="button"
+                        onClick={e => { e.stopPropagation(); handleSelectBranch(branch.id); }}
+                        aria-pressed={isSelected}
+                        aria-label={t('a11y.showOnMap', { name: t(`findUs.branches.${branch.id}.name`) })}
+                        className="flex items-start gap-3 text-start rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        <span className={`mt-0.5 w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-sm font-bold transition-colors ${
                           isSelected ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
                         }`}>
                           {i + 1}
-                        </div>
-                        <div>
-                          <p className="font-serif font-semibold text-base sm:text-lg text-foreground leading-tight">
+                        </span>
+                        <span className="block">
+                          <span className="block font-serif font-semibold text-base sm:text-lg text-foreground leading-tight">
                             {t(`findUs.branches.${branch.id}.name`)}
-                          </p>
-                          <Badge variant="secondary" className="mt-1 text-xs">
+                          </span>
+                          <span className={cn(badgeVariants({ variant: 'secondary' }), 'mt-1 text-xs')}>
                             {t(`findUs.branches.${branch.id}.neighborhood`)}
-                          </Badge>
-                        </div>
-                      </div>
+                          </span>
+                        </span>
+                      </button>
                       {isSelected && (
                         <span className="text-[10px] font-semibold uppercase tracking-wider text-primary shrink-0 mt-1">
                           {t('findUs.selected')}

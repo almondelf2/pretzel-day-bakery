@@ -23,9 +23,9 @@ export default function MenuItemDetailPage() {
     return (
       <div className="min-h-[100dvh] flex flex-col items-center justify-center space-y-4">
         <p className="text-muted-foreground">{t('itemDetail.itemNotFound')}</p>
-        <Link href="/menu">
-          <Button variant="outline">{t('itemDetail.back')}</Button>
-        </Link>
+        <Button asChild variant="outline">
+          <Link href="/menu">{t('itemDetail.back')}</Link>
+        </Button>
       </div>
     );
   }
@@ -34,12 +34,12 @@ export default function MenuItemDetailPage() {
     <div className="min-h-[100dvh] flex flex-col">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {/* Back Button */}
-        <Link href="/menu">
-          <Button variant="ghost" className="mb-6 sm:mb-8 group" data-testid="button-back">
+        <Button asChild variant="ghost" className="mb-6 sm:mb-8 group" data-testid="button-back">
+          <Link href="/menu">
             <ChevronLeft className="w-4 h-4 me-2 group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1 transition-transform" />
             {t('itemDetail.back')}
-          </Button>
-        </Link>
+          </Link>
+        </Button>
 
         {/* Item Detail */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 mb-10 sm:mb-12">

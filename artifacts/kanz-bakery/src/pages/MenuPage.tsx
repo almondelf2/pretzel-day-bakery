@@ -1,7 +1,7 @@
 import { Link, useLocation, useSearch } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { categories, getMenuItemsByCategory } from '@/data/menu';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { QuantityControl } from '@/components/QuantityControl';
 import { Award } from 'lucide-react';
@@ -44,6 +44,7 @@ export default function MenuPage() {
               size="sm"
               className="shrink-0"
               onClick={() => handleCategoryChange(null)}
+              aria-pressed={selectedCategory === null}
               data-testid="button-category-all"
             >
               {t('menu.filter.all')}
@@ -55,6 +56,7 @@ export default function MenuPage() {
                   size="sm"
                   className="shrink-0"
                   onClick={() => handleCategoryChange(category.id)}
+                  aria-pressed={selectedCategory === category.id}
                   data-testid={`button-category-${category.id}`}
                 >
                   {category.name}
@@ -77,81 +79,87 @@ export default function MenuPage() {
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 items-start">
                 {menuItems.map((item, index) => (
-                  <div key={item.id} className="flex flex-col h-full">
-                    <Link href={`/menu/${item.id}`} className="flex flex-col flex-1">
-                      <Card
-                        className="group cursor-pointer hover:shadow-lg transition-all duration-300 overflow-hidden animate-in fade-in slide-in-from-bottom-4 flex flex-col h-full"
-                        style={{ animationDelay: `${index * 50}ms` }}
-                        data-testid={`card-menu-item-${item.id}`}
-                      >
-                        {/* Image */}
-                        <div className="relative h-36 sm:h-48 shrink-0 overflow-hidden bg-muted">
-                          {item.imageUrl ? (
-                            <img
-                              src={item.imageUrl}
-                              alt={item.name}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                          ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
-                              <span className="text-muted-foreground text-sm">{t('menu.items.noImage')}</span>
-                            </div>
-                          )}
-                          {item.featured && (
-                            <div className="absolute top-2 end-2 sm:top-3 sm:end-3">
-                              <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full bg-primary text-primary-foreground text-[10px] sm:text-xs font-medium">
-                                <Award className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                                <span className="hidden sm:inline">{t('menu.items.featured')}</span>
-                              </span>
-                            </div>
-                          )}
-                          {!item.available && (
-                            <div className="absolute inset-0 bg-background/80 flex items-center justify-center">
-                              <span className="text-xs sm:text-sm font-medium text-muted-foreground text-center px-2">
-                                {t('menu.items.unavailable')}
-                              </span>
-                            </div>
+                  <Card
+                    key={item.id}
+                    className="group hover:shadow-lg transition-all duration-300 overflow-hidden animate-in fade-in slide-in-from-bottom-4 flex flex-col h-full"
+                    style={{ animationDelay: `${index * 50}ms` }}
+                    data-testid={`card-menu-item-${item.id}`}
+                  >
+                    {/* Link covers image + text only, so the cart buttons below are not nested inside it */}
+                    <Link
+                      href={`/menu/${item.id}`}
+                      className="flex flex-col flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                    >
+                      {/* Image */}
+                      <div className="relative h-36 sm:h-48 shrink-0 overflow-hidden bg-muted">
+                        {item.imageUrl ? (
+                          <img
+                            src={item.imageUrl}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            width={1024}
+                            height={1024}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        ) : (
+                          <div className="w-full h-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                            <span className="text-muted-foreground text-sm">{t('menu.items.noImage')}</span>
+                          </div>
+                        )}
+                        {item.featured && (
+                          <div className="absolute top-2 end-2 sm:top-3 sm:end-3">
+                            <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full bg-primary text-primary-foreground text-[10px] sm:text-xs font-medium">
+                              <Award aria-hidden="true" className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                              <span className="sr-only sm:not-sr-only">{t('menu.items.featured')}</span>
+                            </span>
+                          </div>
+                        )}
+                        {!item.available && (
+                          <div className="absolute inset-0 bg-background/80 flex items-center justify-center">
+                            <span className="text-xs sm:text-sm font-medium text-muted-foreground text-center px-2">
+                              {t('menu.items.unavailable')}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Text */}
+                      <div className="p-3 sm:p-4 pb-0 sm:pb-0 flex flex-col flex-1">
+                        <div className="flex-1 space-y-1 mb-3">
+                          <div className="flex items-start justify-between gap-1 sm:gap-2">
+                            <h3
+                              className="font-serif font-semibold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors leading-snug"
+                              data-testid={`text-name-${item.id}`}
+                            >
+                              {item.name}
+                            </h3>
+                            <span className="text-[10px] sm:text-xs text-muted-foreground whitespace-nowrap shrink-0 mt-0.5 hidden sm:block">
+                              {item.categoryName}
+                            </span>
+                          </div>
+                          {item.description && (
+                            <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-snug">
+                              {item.description}
+                            </p>
                           )}
                         </div>
 
-                        {/* Content */}
-                        <CardContent className="p-3 sm:p-4 flex flex-col flex-1">
-                          <div className="flex-1 space-y-1 mb-3">
-                            <div className="flex items-start justify-between gap-1 sm:gap-2">
-                              <h3
-                                className="font-serif font-semibold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors leading-snug"
-                                data-testid={`text-name-${item.id}`}
-                              >
-                                {item.name}
-                              </h3>
-                              <span className="text-[10px] sm:text-xs text-muted-foreground whitespace-nowrap shrink-0 mt-0.5 hidden sm:block">
-                                {item.categoryName}
-                              </span>
-                            </div>
-                            {item.description && (
-                              <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-snug">
-                                {item.description}
-                              </p>
-                            )}
-                          </div>
-
-                          <div className="flex items-center justify-between mb-3">
-                            <p className="font-semibold text-base sm:text-lg text-foreground" data-testid={`text-price-${item.id}`}>
-                              ${item.price.toFixed(2)}
-                            </p>
-                          </div>
-
-                          <div onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}>
-                            <QuantityControl
-                              item={{ id: item.id, name: item.name, price: item.price }}
-                              available={item.available}
-                              size="sm"
-                            />
-                          </div>
-                        </CardContent>
-                      </Card>
+                        <p className="font-semibold text-base sm:text-lg text-foreground mb-3" data-testid={`text-price-${item.id}`}>
+                          ${item.price.toFixed(2)}
+                        </p>
+                      </div>
                     </Link>
-                  </div>
+
+                    {/* Cart controls — siblings of the link, not children */}
+                    <div className="px-3 pb-3 sm:px-4 sm:pb-4">
+                      <QuantityControl
+                        item={{ id: item.id, name: item.name, price: item.price }}
+                        available={item.available}
+                        size="sm"
+                      />
+                    </div>
+                  </Card>
                 ))}
               </div>
             </>

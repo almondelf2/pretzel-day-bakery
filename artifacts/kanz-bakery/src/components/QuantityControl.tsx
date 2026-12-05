@@ -50,11 +50,12 @@ export function QuantityControl({ item, available = true, size = 'md' }: Quantit
         size="icon"
         className={btnSize}
         onClick={() => updateQuantity(item.id, qty - 1)}
+        aria-label={t('order.items.decreaseQuantity', { item: item.name })}
         data-testid={`button-decrease-${item.id}`}
       >
         <Minus className={iconSize} />
       </Button>
-      <span className={`font-semibold tabular-nums ${textSize}`} data-testid={`text-qty-${item.id}`}>
+      <span aria-live="polite" className={`font-semibold tabular-nums ${textSize}`} data-testid={`text-qty-${item.id}`}>
         {qty}
       </span>
       <Button
@@ -62,6 +63,7 @@ export function QuantityControl({ item, available = true, size = 'md' }: Quantit
         size="icon"
         className={btnSize}
         onClick={() => updateQuantity(item.id, qty + 1)}
+        aria-label={t('order.items.increaseQuantity', { item: item.name })}
         data-testid={`button-increase-${item.id}`}
       >
         <Plus className={iconSize} />

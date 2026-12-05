@@ -24,20 +24,27 @@ import NotFound from '@/pages/not-found';
 function DirectionSync() {
   const { i18n } = useTranslation();
   useEffect(() => {
-    const dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.dir = dir;
-    document.documentElement.lang = i18n.language;
-  }, [i18n.language]);
+    const lng = i18n.resolvedLanguage ?? 'en';
+    document.documentElement.dir = i18n.dir(lng);
+    document.documentElement.lang = lng;
+  }, [i18n, i18n.resolvedLanguage]);
   return null;
 }
 
 function Router() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-[100dvh] flex flex-col">
       <DirectionSync />
       <ScrollToTop />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        {t('a11y.skipToContent')}
+      </a>
       <Header />
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <Switch>
           <Route path="/" component={HomePage} />
           <Route path="/about" component={AboutPage} />
