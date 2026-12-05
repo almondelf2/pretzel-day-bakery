@@ -1,7 +1,31 @@
+import fs from 'fs';
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+/**
+ * GitHub Pages has no SPA rewrites: a direct visit or refresh on /menu,
+ * /about, /menu/56 etc. returns the host's 404 page. Pages serves 404.html
+ * for any unknown path, so shipping a copy of index.html under that name lets
+ * the client-side router take over and render the right page.
+ */
+function spaFallback(): Plugin {
+  let outDir = '';
+  return {
+    name: 'spa-fallback-404',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    closeBundle() {
+      const index = path.join(outDir, 'index.html');
+      if (fs.existsSync(index)) {
+        fs.copyFileSync(index, path.join(outDir, '404.html'));
+      }
+    },
+  };
+}
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
@@ -16,6 +40,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    spaFallback(),
     ...(process.env.NODE_ENV !== 'production' &&
     process.env.REPL_ID !== undefined
       ? [
