@@ -1,4 +1,26 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { menuItems } from '@/data/menu';
+
+const STORAGE_KEY = 'pretzel-day-cart';
+
+/** Restore the cart, keeping only items that still exist on the menu (prices refreshed). */
+function loadCart(): CartItem[] {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const saved: unknown = JSON.parse(raw);
+    if (!Array.isArray(saved)) return [];
+    return saved.flatMap((entry) => {
+      const id = Number((entry as CartItem)?.id);
+      const quantity = Math.floor(Number((entry as CartItem)?.quantity));
+      const item = menuItems.find((m) => m.id === id && m.available);
+      if (!item || !Number.isFinite(quantity) || quantity < 1) return [];
+      return [{ id: item.id, name: item.name, price: item.price, quantity: Math.min(quantity, 999) }];
+    });
+  } catch {
+    return [];
+  }
+}
 
 export interface CartItem {
   id: number;
@@ -20,7 +42,16 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useState<CartItem[]>(loadCart);
+
+  // Persist so a refresh or a deep link doesn't empty the demo cart.
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      /* storage unavailable (private mode, quota) — cart stays in memory */
+    }
+  }, [items]);
 
   const addItem = (item: Omit<CartItem, 'quantity'>) => {
     setItems(prev => {
