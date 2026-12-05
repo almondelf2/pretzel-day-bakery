@@ -216,8 +216,8 @@ export default function FindUsPage() {
                       <div className="flex items-start gap-2 text-sm text-muted-foreground">
                         <Clock className="w-3.5 h-3.5 mt-0.5 shrink-0 text-primary/60" />
                         <div>
-                          <p>{t('findUs.hours.weekdays')}: {t('findUs.hours.satThu')}</p>
-                          <p>{t('findUs.hours.friday')}: {t('findUs.hours.friHours')}</p>
+                          <p>{t('footer.weekdays')}</p>
+                          <p>{t('footer.sunday')}</p>
                         </div>
                       </div>
                     </div>

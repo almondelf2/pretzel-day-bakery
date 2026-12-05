@@ -246,6 +246,7 @@ const fr = {
     weekdays: "Lundi \u2013 Samedi\u00a0: 7h \u2013 19h",
     sunday: "Dimanche\u00a0: 8h \u2013 17h",
     copyright: "\u00a9 {{year}} Pretzel Day Bakery. Tous droits réservés.",
+    disclaimer: "Projet de fan inspiré de The Office. Non affilié à NBCUniversal.",
   },
   findUs: {
     badge: "Emplacements à Scranton",
@@ -255,12 +256,6 @@ const fr = {
     },
     selected: "En cours de consultation",
     getDirections: "Itinéraire",
-    hours: {
-      weekdays: "Lun \u2013 Ven",
-      satThu: "7h \u2013 21h",
-      friday: "Sam \u2013 Dim",
-      friHours: "8h \u2013 18h",
-    },
     branches: {
       "scranton-business-park": {
         name: "Scranton Business Park",
@@ -278,6 +273,18 @@ const fr = {
         address: "Alfredo's Pizza Cafe, Scranton, PA",
       },
     },
+  },
+  a11y: {
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
+    skipToContent: "Aller au contenu principal",
+    showOnMap: "Afficher {{name}} sur la carte",
+  },
+  notFound: {
+    title: "Page introuvable",
+    body: "Cette page n'existe pas — elle est peut-être partie chercher un bretzel.",
+    home: "Retour à l'accueil",
+    menu: "Voir le menu",
   },
   lang: {
     switchLabel: "Langue",

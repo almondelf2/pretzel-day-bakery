@@ -246,6 +246,7 @@ const ar = {
     weekdays: 'الاثنين – السبت: ٧ص – ٧م',
     sunday: 'الأحد: ٨ص – ٥م',
     copyright: '© {{year}} مخبز بريتزل داي. جميع الحقوق محفوظة.',
+    disclaimer: "مشروع من المعجبين مستوحى من مسلسل The Office، وغير تابع لشركة NBCUniversal.",
   },
   findUs: {
     badge: 'فروعنا في سكرانتون',
@@ -255,12 +256,6 @@ const ar = {
     },
     selected: 'معروض',
     getDirections: 'احصل على الاتجاهات',
-    hours: {
-      weekdays: 'الاثنين – الجمعة',
-      satThu: '٧ص – ٩م',
-      friday: 'السبت – الأحد',
-      friHours: '٨ص – ٦م',
-    },
     branches: {
       'scranton-business-park': {
         name: 'سكرانتون بيزنس بارك',
@@ -278,6 +273,18 @@ const ar = {
         address: "Alfredo's Pizza Cafe، سكرانتون، PA",
       },
     },
+  },
+  a11y: {
+    openMenu: "فتح القائمة",
+    closeMenu: "إغلاق القائمة",
+    skipToContent: "انتقل إلى المحتوى الرئيسي",
+    showOnMap: "عرض {{name}} على الخريطة",
+  },
+  notFound: {
+    title: "الصفحة غير موجودة",
+    body: "هذه الصفحة غير موجودة أو ربما تم نقلها.",
+    home: "العودة إلى الصفحة الرئيسية",
+    menu: "تصفح القائمة",
   },
   lang: {
     switchLabel: 'اللغة',

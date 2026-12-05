@@ -52,6 +52,10 @@ export function Footer() {
           </div>
         </div>
 
+        <div className="mt-10 pt-6 border-t border-border/40 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-xs text-muted-foreground">
+          <p>{t('footer.copyright', { year })}</p>
+          <p>{t('footer.disclaimer')}</p>
+        </div>
       </div>
     </footer>
   );
