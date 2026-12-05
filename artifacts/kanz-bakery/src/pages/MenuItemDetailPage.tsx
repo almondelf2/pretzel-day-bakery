@@ -50,6 +50,8 @@ export default function MenuItemDetailPage() {
                 <img
                   src={item.imageUrl}
                   alt={item.name}
+                  width={800}
+                  height={800}
                   className="w-full h-full object-cover"
                   data-testid="img-menu-item"
                 />

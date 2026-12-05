@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -13,12 +13,15 @@ function ScrollToTop() {
   return null;
 }
 import HomePage from '@/pages/HomePage';
-import AboutPage from '@/pages/AboutPage';
-import MenuPage from '@/pages/MenuPage';
-import MenuItemDetailPage from '@/pages/MenuItemDetailPage';
-import OrderPage from '@/pages/OrderPage';
-import FindUsPage from '@/pages/FindUsPage';
-import NotFound from '@/pages/not-found';
+
+// Route-level code splitting: the home page ships in the main bundle, every
+// other page (and Leaflet, which only Find Us needs) loads on first visit.
+const AboutPage = lazy(() => import('@/pages/AboutPage'));
+const MenuPage = lazy(() => import('@/pages/MenuPage'));
+const MenuItemDetailPage = lazy(() => import('@/pages/MenuItemDetailPage'));
+const OrderPage = lazy(() => import('@/pages/OrderPage'));
+const FindUsPage = lazy(() => import('@/pages/FindUsPage'));
+const NotFound = lazy(() => import('@/pages/not-found'));
 
 /** Keeps <html dir> and <html lang> in sync with i18next language */
 function DirectionSync() {
@@ -45,15 +48,17 @@ function Router() {
       </a>
       <Header />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Switch>
-          <Route path="/" component={HomePage} />
-          <Route path="/about" component={AboutPage} />
-          <Route path="/menu" component={MenuPage} />
-          <Route path="/menu/:id" component={MenuItemDetailPage} />
-          <Route path="/order" component={OrderPage} />
-          <Route path="/find-us" component={FindUsPage} />
-          <Route component={NotFound} />
-        </Switch>
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+          <Switch>
+            <Route path="/" component={HomePage} />
+            <Route path="/about" component={AboutPage} />
+            <Route path="/menu" component={MenuPage} />
+            <Route path="/menu/:id" component={MenuItemDetailPage} />
+            <Route path="/order" component={OrderPage} />
+            <Route path="/find-us" component={FindUsPage} />
+            <Route component={NotFound} />
+          </Switch>
+        </Suspense>
       </main>
       <Footer />
     </div>

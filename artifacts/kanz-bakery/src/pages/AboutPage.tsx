@@ -61,6 +61,8 @@ export default function AboutPage() {
               <img
                 src={baseUrl + '/images/pretzel-bakery-interior.jpg'}
                 alt={t('about.story.imgAlt')}
+                width={900}
+                height={900}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -130,7 +132,11 @@ export default function AboutPage() {
                   <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden mx-auto ring-2 ring-primary/20">
                     <img
                       src={teamImages[index]}
-                      alt={member.name}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={400}
+                      height={400}
                       className="w-full h-full object-cover object-top"
                     />
                   </div>

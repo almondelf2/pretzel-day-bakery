@@ -98,8 +98,8 @@ export default function MenuPage() {
                             alt=""
                             loading="lazy"
                             decoding="async"
-                            width={1024}
-                            height={1024}
+                            width={800}
+                            height={800}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         ) : (

@@ -53,6 +53,9 @@ export default function HomePage() {
                 <img
                   src={`${(import.meta.env.BASE_URL || '/').replace(/\/$/, '')}/images/dundie.png`}
                   alt="Dundie Award"
+                  width={512}
+                  height={512}
+                  fetchPriority="high"
                   className="w-48 h-48 sm:w-64 sm:h-64 object-contain drop-shadow-lg"
                 />
                 <div className="text-center space-y-1">
@@ -113,7 +116,11 @@ export default function HomePage() {
                       {item.imageUrl ? (
                         <img
                           src={item.imageUrl}
-                          alt={item.name}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          width={800}
+                          height={800}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
