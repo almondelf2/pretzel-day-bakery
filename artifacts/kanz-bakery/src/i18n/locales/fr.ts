@@ -239,6 +239,7 @@ const fr = {
     tagline:
       "Bretzels mous torsadés à la main — sucrés, salés et classiques — cuits frais chaque matin. Parce que chaque jour devrait être Pretzel Day.",
     quickLinks: "Liens rapides",
+    hours: "Horaires",
     about: "À propos",
     placeOrder: "Démo de commande",
     contact: "Contact",
