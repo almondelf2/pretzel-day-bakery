@@ -46,21 +46,20 @@ interface BrandLogoProps {
 
 /**
  * Full Pretzel Day Bakery logo styled after The Office door sign:
- * black badge · stacked "The / Pretzel / Bakery" text · bordered pretzel icon.
+ * black badge · stacked "The / Pretzel Day / Bakery" text · bordered pretzel icon.
  */
 export function BrandLogo({ linked = true, className = '' }: BrandLogoProps) {
   const inner = (
     <span
       className={`inline-flex items-stretch bg-neutral-900 rounded-md overflow-hidden shadow-sm select-none ${className}`}
-      aria-label="Pretzel Day Bakery — home"
     >
       {/* Left: stacked wordmark */}
       <span className="flex flex-col justify-center px-3 py-2 gap-0">
         <span className="text-white/50 font-sans text-[8px] leading-none tracking-[0.2em] uppercase">
           The
         </span>
-        <span className="text-white font-sans font-bold text-[14px] leading-tight tracking-tight">
-          Pretzel
+        <span className="text-white font-sans font-bold text-[14px] leading-tight tracking-tight whitespace-nowrap">
+          Pretzel Day
         </span>
         <span className="text-white font-sans font-bold text-[14px] leading-tight tracking-tight">
           Bakery
@@ -69,7 +68,7 @@ export function BrandLogo({ linked = true, className = '' }: BrandLogoProps) {
 
       {/* Right: white-bordered box with pretzel replacing the people */}
       <span className="flex items-center justify-center px-2.5 py-2">
-        <span className="border border-white/60 rounded-sm w-9 h-9 flex items-center justify-center" style={{ fontSize: '22px', lineHeight: 1 }}>
+        <span aria-hidden="true" className="border border-white/60 rounded-sm w-9 h-9 flex items-center justify-center" style={{ fontSize: '22px', lineHeight: 1 }}>
           🥨
         </span>
       </span>
@@ -81,6 +80,7 @@ export function BrandLogo({ linked = true, className = '' }: BrandLogoProps) {
   return (
     <Link
       href="/"
+      aria-label="Pretzel Day Bakery"
       className="hover:opacity-80 transition-opacity shrink-0"
       data-testid="link-home"
     >

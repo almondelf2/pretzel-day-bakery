@@ -2,7 +2,7 @@ kind = "web"
 previewPath = "/"
 title = "Pretzel Day Bakery"
 version = "1.0.0"
-id = "artifacts/kanz-bakery"
+id = "artifacts/pretzel-day-bakery"
 router = "path"
 
 [[services]]
@@ -11,12 +11,12 @@ paths = [ "/" ]
 localPort = 21208
 
 [services.development]
-run = "pnpm --filter @workspace/kanz-bakery run dev"
+run = "pnpm --filter @workspace/pretzel-day-bakery run dev"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/kanz-bakery", "run", "build" ]
+build = [ "pnpm", "--filter", "@workspace/pretzel-day-bakery", "run", "build" ]
 serve = "static"
-publicDir = "artifacts/kanz-bakery/dist/public"
+publicDir = "artifacts/pretzel-day-bakery/dist/public"
 
 [[services.production.rewrites]]
 from = "/*"

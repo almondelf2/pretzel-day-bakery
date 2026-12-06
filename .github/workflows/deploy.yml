@@ -40,19 +40,19 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Type-check
-        run: pnpm --filter @workspace/kanz-bakery run typecheck
+        run: pnpm --filter @workspace/pretzel-day-bakery run typecheck
 
       - name: Build Bakery Site
         env:
           PORT: 5000
           BASE_PATH: /pretzel-day-bakery/
-        run: pnpm --filter @workspace/kanz-bakery run build
+        run: pnpm --filter @workspace/pretzel-day-bakery run build
 
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./artifacts/kanz-bakery/dist/public
+          path: ./artifacts/pretzel-day-bakery/dist/public
 
   deploy:
     if: github.event_name != 'pull_request'

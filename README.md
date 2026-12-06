@@ -53,26 +53,26 @@ Experience the fresh pretzels in production:
 
 ```text
 pretzel-day-bakery/
-├── .github/workflows/          # Automated GitHub Pages CI/CD pipeline
-│   └── deploy.yml
+├── .github/workflows/
+│   └── deploy.yml                  # Type-check + build on PRs, deploy to GitHub Pages from prod
 ├── artifacts/
-│   ├── kanz-bakery/            # Main React + Vite bakery storefront
-│   │   ├── public/             # Static assets (images, icons, robots.txt)
-│   │   │   └── images/         # Menu photography, team bios, Dundie award
-│   │   ├── src/
-│   │   │   ├── components/     # UI components (Header, Footer, Logo, Radix UI)
-│   │   │   ├── contexts/       # React Context (CartContext)
-│   │   │   ├── data/           # Bundled pretzel catalog & categories (menu.ts)
-│   │   │   ├── i18n/           # English, French, and Arabic translation files
-│   │   │   ├── pages/          # Home, Menu, Detail, Order, About, Find Us
-│   │   │   ├── App.tsx         # Route definitions & router setup
-│   │   │   └── main.tsx        # Application entry point
-│   │   ├── package.json
-│   │   └── vite.config.ts      # Vite configuration with base path handling
-│   └── mockup-sandbox/         # Component and preview sandbox
-├── package.json                # Root pnpm monorepo workspace configuration
-├── pnpm-workspace.yaml         # Workspace package and dependency catalog definitions
-└── README.md                   # Project documentation
+│   └── pretzel-day-bakery/         # React + Vite bakery storefront
+│       ├── public/                 # Static assets (images, icons, robots.txt)
+│       │   └── images/             # Menu photography, team bios, Dundie award
+│       ├── src/
+│       │   ├── components/         # Header, Footer, Logo, QuantityControl, shadcn/ui primitives
+│       │   ├── contexts/           # CartContext (persisted to localStorage)
+│       │   ├── data/               # Bundled pretzel catalog & categories (menu.ts)
+│       │   ├── i18n/               # English, French and Arabic translation files
+│       │   ├── pages/              # Home, Menu, Detail, Order, About, Find Us, 404
+│       │   ├── App.tsx             # Routes (lazy-loaded) & router setup
+│       │   └── main.tsx            # Application entry point
+│       ├── package.json
+│       └── vite.config.ts          # Base path handling + 404.html SPA fallback
+├── scripts/post-merge.sh           # Replit post-merge hook
+├── package.json                    # Root pnpm workspace configuration
+├── pnpm-workspace.yaml             # Workspace packages and dependency catalog
+└── README.md
 ```
 
 ---
@@ -96,13 +96,13 @@ pnpm install
 
 ### 3. Start local development server
 ```bash
-pnpm --filter @workspace/kanz-bakery run dev
+pnpm --filter @workspace/pretzel-day-bakery run dev
 ```
 Open your browser to `http://localhost:5000` to preview the bakery!
 
 ### 4. Build for production
 ```bash
-pnpm --filter @workspace/kanz-bakery run build
+pnpm --filter @workspace/pretzel-day-bakery run build
 ```
 
 ---

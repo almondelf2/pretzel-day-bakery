@@ -5,6 +5,20 @@ import en from './locales/en';
 import fr from './locales/fr';
 import ar from './locales/ar';
 
+const LANG_KEY = 'pretzel-day-lang';
+
+// One-time migration from the template's old storage key so returning
+// visitors keep their language choice.
+try {
+  const legacy = window.localStorage.getItem('kanz-lang');
+  if (legacy !== null) {
+    if (window.localStorage.getItem(LANG_KEY) === null) window.localStorage.setItem(LANG_KEY, legacy);
+    window.localStorage.removeItem('kanz-lang');
+  }
+} catch {
+  /* storage unavailable — detector falls back to navigator */
+}
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -20,7 +34,7 @@ i18n
     detection: {
       order: ['localStorage', 'navigator'],
       caches: ['localStorage'],
-      lookupLocalStorage: 'kanz-lang',
+      lookupLocalStorage: LANG_KEY,
     },
   });
 
