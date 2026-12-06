@@ -1,5 +1,6 @@
 import { Link, useLocation, useSearch } from 'wouter';
 import { useTranslation } from 'react-i18next';
+import { useMenuText } from '@/i18n/useMenuText';
 import { categories, getMenuItemsByCategory } from '@/data/menu';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,7 @@ import { Award } from 'lucide-react';
 
 export default function MenuPage() {
   const { t } = useTranslation();
+  const menuText = useMenuText();
   const [, navigate] = useLocation();
   const search = useSearch();
   const categoryParam = new URLSearchParams(search).get('category');
@@ -59,7 +61,7 @@ export default function MenuPage() {
                   aria-pressed={selectedCategory === category.id}
                   data-testid={`button-category-${category.id}`}
                 >
-                  {category.name}
+                  {menuText.categoryName(category.id, category.name)}
                 </Button>
               ))}
           </div>
@@ -74,7 +76,7 @@ export default function MenuPage() {
               <div className="mb-4 sm:mb-6 text-xs sm:text-sm text-muted-foreground">
                 {t('menu.items.showing', { count: menuItems.length })}
                 {selectedCategory && categories && (
-                  <span> {t('menu.items.inCategory', { name: categories.find(c => c.id === selectedCategory)?.name })}</span>
+                  <span> {t('menu.items.inCategory', { name: menuText.categoryName(selectedCategory, categories.find(c => c.id === selectedCategory)?.name ?? '') })}</span>
                 )}
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 items-start">
@@ -132,21 +134,21 @@ export default function MenuPage() {
                               className="font-serif font-semibold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors leading-snug"
                               data-testid={`text-name-${item.id}`}
                             >
-                              {item.name}
+                              {menuText.itemName(item)}
                             </h3>
                             <span className="text-[10px] sm:text-xs text-muted-foreground whitespace-nowrap shrink-0 mt-0.5 hidden sm:block">
-                              {item.categoryName}
+                              {menuText.categoryName(item.categoryId, item.categoryName)}
                             </span>
                           </div>
-                          {item.description && (
+                          {menuText.itemDescription(item) && (
                             <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-snug">
-                              {item.description}
+                              {menuText.itemDescription(item)}
                             </p>
                           )}
                         </div>
 
                         <p className="font-semibold text-base sm:text-lg text-foreground mb-3" data-testid={`text-price-${item.id}`}>
-                          ${item.price.toFixed(2)}
+                          {menuText.price(item.price)}
                         </p>
                       </div>
                     </Link>
@@ -154,7 +156,7 @@ export default function MenuPage() {
                     {/* Cart controls — siblings of the link, not children */}
                     <div className="px-3 pb-3 sm:px-4 sm:pb-4">
                       <QuantityControl
-                        item={{ id: item.id, name: item.name, price: item.price }}
+                        item={{ id: item.id, name: menuText.itemName(item), price: item.price }}
                         available={item.available}
                         size="sm"
                       />

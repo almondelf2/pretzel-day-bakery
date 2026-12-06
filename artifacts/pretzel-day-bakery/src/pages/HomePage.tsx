@@ -1,5 +1,6 @@
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
+import { useMenuText } from '@/i18n/useMenuText';
 import { getFeaturedMenuItems, getMenuSummary } from '@/data/menu';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -7,6 +8,7 @@ import { ChevronRight, Clock, Users, Award } from 'lucide-react';
 
 export default function HomePage() {
   const { t } = useTranslation();
+  const menuText = useMenuText();
   const featured = getFeaturedMenuItems();
   const menuSummary = getMenuSummary();
 
@@ -140,17 +142,17 @@ export default function HomePage() {
                     <CardContent className="p-4 sm:p-6 space-y-3">
                       <div>
                         <h3 className="font-serif font-semibold text-lg text-foreground group-hover:text-primary transition-colors" data-testid={`text-name-${item.id}`}>
-                          {item.name}
+                          {menuText.itemName(item)}
                         </h3>
-                        {item.description && (
+                        {menuText.itemDescription(item) && (
                           <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-                            {item.description}
+                            {menuText.itemDescription(item)}
                           </p>
                         )}
                       </div>
                       <div className="flex items-center justify-between pt-2">
                         <p className="font-semibold text-lg text-foreground" data-testid={`text-price-${item.id}`}>
-                          ${item.price.toFixed(2)}
+                          {menuText.price(item.price)}
                         </p>
                       </div>
                     </CardContent>
@@ -199,7 +201,7 @@ export default function HomePage() {
                   >
                     <CardContent className="p-4 sm:p-6 space-y-2">
                       <h3 className="font-serif font-semibold text-base sm:text-xl text-foreground group-hover:text-primary transition-colors">
-                        {category.name}
+                        {menuText.categoryName(category.id, category.name)}
                       </h3>
                       <p className="text-xs sm:text-sm text-muted-foreground">
                         {t('home.categories.itemCount', { count: category.itemCount })}

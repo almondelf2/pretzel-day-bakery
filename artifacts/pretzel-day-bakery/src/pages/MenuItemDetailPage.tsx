@@ -1,5 +1,6 @@
 import { useParams, Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
+import { useMenuText } from '@/i18n/useMenuText';
 import { getMenuItem } from '@/data/menu';
 import { Button } from '@/components/ui/button';
 import { QuantityControl } from '@/components/QuantityControl';
@@ -9,6 +10,7 @@ export default function MenuItemDetailPage() {
   const params = useParams();
   const id = params.id ? Number(params.id) : null;
   const { t } = useTranslation();
+  const menuText = useMenuText();
   const item = id ? getMenuItem(id) : undefined;
 
   if (!id) {
@@ -49,7 +51,7 @@ export default function MenuItemDetailPage() {
               {item.imageUrl ? (
                 <img
                   src={item.imageUrl}
-                  alt={item.name}
+                  alt={menuText.itemName(item)}
                   width={800}
                   height={800}
                   className="w-full h-full object-cover"
@@ -76,27 +78,27 @@ export default function MenuItemDetailPage() {
             <div>
               <div className="flex items-start justify-between gap-4 mb-2">
                 <h1 className="font-serif font-bold text-2xl sm:text-4xl text-foreground" data-testid="text-item-name">
-                  {item.name}
+                  {menuText.itemName(item)}
                 </h1>
                 <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap shrink-0 mt-1">
-                  {item.categoryName}
+                  {menuText.categoryName(item.categoryId, item.categoryName)}
                 </span>
               </div>
               <p className="text-xl sm:text-2xl font-semibold text-primary" data-testid="text-item-price">
-                ${item.price.toFixed(2)}
+                {menuText.price(item.price)}
               </p>
             </div>
 
-            {item.description && (
+            {menuText.itemDescription(item) && (
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed" data-testid="text-item-description">
-                {item.description}
+                {menuText.itemDescription(item)}
               </p>
             )}
 
             {/* Add to Order */}
             <div className="max-w-xs">
               <QuantityControl
-                item={{ id: item.id, name: item.name, price: item.price }}
+                item={{ id: item.id, name: menuText.itemName(item), price: item.price }}
                 available={item.available}
                 size="md"
               />

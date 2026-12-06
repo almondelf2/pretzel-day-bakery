@@ -4,6 +4,8 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import en from './locales/en';
 import fr from './locales/fr';
 import ar from './locales/ar';
+import menuFr from './menu/fr';
+import menuAr from './menu/ar';
 
 const LANG_KEY = 'pretzel-day-lang';
 
@@ -24,11 +26,13 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
-      en: { translation: en },
-      fr: { translation: fr },
-      ar: { translation: ar },
+      en: { translation: en, menu: {} },
+      fr: { translation: fr, menu: menuFr },
+      ar: { translation: ar, menu: menuAr },
     },
     fallbackLng: 'en',
+    ns: ['translation', 'menu'],
+    defaultNS: 'translation',
     supportedLngs: ['en', 'fr', 'ar'],
     interpolation: { escapeValue: false },
     detection: {

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMenuText } from '@/i18n/useMenuText';
 import { menuItems } from '@/data/menu';
 import { useCart } from '@/contexts/CartContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 export default function OrderPage() {
   const { t } = useTranslation();
+  const menuText = useMenuText();
   const { items: cartItems, addItem, removeItem, updateQuantity } = useCart();
 
   const [orderType, setOrderType] = useState<'bulk' | 'catering'>('bulk');
@@ -101,7 +103,7 @@ export default function OrderPage() {
                         <SelectContent className="max-h-72 overflow-y-auto">
                           {menuItems.map((item) => (
                             <SelectItem key={item.id} value={item.id.toString()}>
-                              {item.name} – ${item.price.toFixed(2)}
+                              {menuText.itemName(item)} – {menuText.price(item.price)}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -123,16 +125,16 @@ export default function OrderPage() {
                             <div className="flex-1 space-y-2 min-w-0">
                               <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
-                                  <p className="font-medium text-foreground text-sm sm:text-base truncate">{item.name}</p>
+                                  <p className="font-medium text-foreground text-sm sm:text-base truncate">{menuText.itemName(item)}</p>
                                   <p className="text-xs sm:text-sm text-muted-foreground">
-                                    ${item.price.toFixed(2)} {t('order.items.each')}
+                                    {menuText.price(item.price)} {t('order.items.each')}
                                   </p>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => removeItem(item.id)}
                                   className="text-muted-foreground hover:text-destructive transition-colors shrink-0"
-                                  aria-label={t('order.items.removeItem', { item: item.name })}
+                                  aria-label={t('order.items.removeItem', { item: menuText.itemName(item) })}
                                   data-testid={`button-remove-${item.id}`}
                                 >
                                   <Trash2 aria-hidden="true" className="w-4 h-4" />
@@ -143,7 +145,7 @@ export default function OrderPage() {
                                   type="button" variant="outline" size="icon"
                                   className="h-8 w-8 shrink-0"
                                   onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                  aria-label={t('order.items.decreaseQuantity', { item: item.name })}
+                                  aria-label={t('order.items.decreaseQuantity', { item: menuText.itemName(item) })}
                                   data-testid={`button-decrease-${item.id}`}
                                 >
                                   <Minus aria-hidden="true" className="w-3 h-3" />
@@ -153,7 +155,7 @@ export default function OrderPage() {
                                   type="button" variant="outline" size="icon"
                                   className="h-8 w-8 shrink-0"
                                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                  aria-label={t('order.items.increaseQuantity', { item: item.name })}
+                                  aria-label={t('order.items.increaseQuantity', { item: menuText.itemName(item) })}
                                   data-testid={`button-increase-${item.id}`}
                                 >
                                   <Plus aria-hidden="true" className="w-3 h-3" />
@@ -198,7 +200,7 @@ export default function OrderPage() {
                       <div className="flex justify-between items-baseline">
                         <span className="text-sm text-muted-foreground">{t('order.summary.estimated')}:</span>
                         <span className="font-serif font-bold text-xl sm:text-2xl text-primary" data-testid="text-total">
-                          ${cartItems.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2)}
+                          {menuText.price(cartItems.reduce((total, item) => total + item.price * item.quantity, 0))}
                         </span>
                       </div>
                       <p className="text-xs text-muted-foreground mt-2">{t('order.summary.note')}</p>
