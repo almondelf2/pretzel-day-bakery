@@ -28,6 +28,7 @@ Experience the fresh pretzels in production:
 - **🛒 Dynamic Cart Experience:** Demo cart with item counter, quantity controls and subtotal, saved in `localStorage` so it survives a refresh.
 - **🌍 Full Multilingual Support (i18n):**
   - Languages: **English**, **French (Français)**, and **Arabic (العربية)**.
+  - The whole menu (item names, descriptions, categories) is translated, and prices are formatted per locale.
   - Automatic bidirectional layout switching (**LTR & RTL**) synced with the document root.
 - **🏆 Scranton Lore & Dundie Awards:** Themed branding, Dundie awards hero presentation, and Scranton team profiles featuring Stanley Hudson, Pam Beesly, Kevin Malone, and William Buttlicker.
 - **📍 Interactive Bakery Locator:** Scranton store hours, contact details, and Leaflet map integration for directions.
@@ -57,13 +58,14 @@ pretzel-day-bakery/
 │   └── deploy.yml                  # Type-check + build on PRs, deploy to GitHub Pages from prod
 ├── artifacts/
 │   └── pretzel-day-bakery/         # React + Vite bakery storefront
+│       ├── e2e/                    # Playwright smoke tests + GitHub Pages-like static server
 │       ├── public/                 # Static assets (images, icons, robots.txt)
 │       │   └── images/             # Menu photography, team bios, Dundie award
 │       ├── src/
 │       │   ├── components/         # Header, Footer, Logo, QuantityControl, shadcn/ui primitives
 │       │   ├── contexts/           # CartContext (persisted to localStorage)
 │       │   ├── data/               # Bundled pretzel catalog & categories (menu.ts)
-│       │   ├── i18n/               # English, French and Arabic translation files
+│       │   ├── i18n/               # English, French and Arabic UI copy + menu translations
 │       │   ├── pages/              # Home, Menu, Detail, Order, About, Find Us, 404
 │       │   ├── App.tsx             # Routes (lazy-loaded) & router setup
 │       │   └── main.tsx            # Application entry point
@@ -105,17 +107,25 @@ Open your browser to `http://localhost:5000` to preview the bakery!
 pnpm --filter @workspace/pretzel-day-bakery run build
 ```
 
+### 5. Run the smoke tests
+```bash
+pnpm --filter @workspace/pretzel-day-bakery exec playwright install chromium   # first time only
+pnpm --filter @workspace/pretzel-day-bakery run test:e2e
+```
+The tests run against the production build from step 4, served the way GitHub Pages serves it.
+
 ---
 
 ## 🚢 Deployment
 
 Deployments are automated by `.github/workflows/deploy.yml`:
 
-- **Pull requests into `prod`:** install, type-check and build only (no deploy).
+- **Pull requests into `prod`:** install, type-check, build and run the Playwright smoke tests (no deploy).
 - **Pushes to `prod`:**
   1. Installs dependencies with the pinned `pnpm` version.
   2. Type-checks and builds the Vite app for the subpath `/pretzel-day-bakery/`.
-  3. Uploads and deploys the static bundle to **GitHub Pages**.
+  3. Runs the smoke tests against that build.
+  4. Uploads and deploys the static bundle to **GitHub Pages**.
 
 GitHub Pages has no SPA rewrites, so the build also writes `dist/public/404.html` (a copy of `index.html`). That lets deep links such as `/pretzel-day-bakery/menu/56` load the app instead of GitHub's 404 page.
 

@@ -48,6 +48,22 @@ jobs:
           BASE_PATH: /pretzel-day-bakery/
         run: pnpm --filter @workspace/pretzel-day-bakery run build
 
+      - name: Install Playwright browser
+        run: pnpm --filter @workspace/pretzel-day-bakery exec playwright install --with-deps chromium
+
+      # Serves the build like GitHub Pages (404.html fallback) and checks every
+      # route, cart persistence, translations and key accessibility behaviour.
+      - name: Smoke tests
+        run: pnpm --filter @workspace/pretzel-day-bakery run test:e2e
+
+      - name: Upload Playwright traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: artifacts/pretzel-day-bakery/test-results
+          retention-days: 7
+
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
