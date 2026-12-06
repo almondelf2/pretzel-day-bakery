@@ -110,3 +110,19 @@ test('footer shows the Built with Replit badge with a translated name', async ({
   await page.getByTestId('button-lang-fr').click();
   await expect(badge.locator('img')).toHaveAttribute('alt', 'Créé avec Replit');
 });
+
+test('footer credits the author and links the MIT license', async ({ page }) => {
+  await page.goto('');
+  const credit = page.getByTestId('text-footer-credit');
+  await expect(credit).toHaveText('Built by almondelf2 · Open source under the MIT License');
+  await expect(credit.getByRole('link', { name: 'almondelf2' })).toHaveAttribute('href', 'https://github.com/almondelf2');
+  await expect(credit.getByRole('link', { name: 'MIT License' })).toHaveAttribute(
+    'href',
+    'https://github.com/almondelf2/pretzel-day-bakery/blob/prod/LICENSE',
+  );
+  await expect(page.locator('footer')).not.toContainText('All rights reserved');
+  await page.getByTestId('button-lang-fr').click();
+  await expect(credit).toHaveText('Créé par almondelf2 · Open source sous licence MIT');
+  await page.getByTestId('button-lang-ar').click();
+  await expect(credit.getByRole('link', { name: 'ترخيص MIT' })).toBeVisible();
+});

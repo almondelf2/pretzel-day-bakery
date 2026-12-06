@@ -262,7 +262,7 @@ const ar = {
     address: '١٢٣ شارع بيكر',
     weekdays: 'الاثنين – السبت: ٧ص – ٧م',
     sunday: 'الأحد: ٨ص – ٥م',
-    copyright: '© {{year}} مخبز بريتزل داي. جميع الحقوق محفوظة.',
+    credit: "من تطوير <profile>{{name}}</profile> · مفتوح المصدر بموجب <license>ترخيص MIT</license>",
     disclaimer: "مشروع من المعجبين مستوحى من مسلسل The Office، وغير تابع لشركة NBCUniversal.",
     builtWithReplit: "تم إنشاؤه باستخدام Replit",
   },

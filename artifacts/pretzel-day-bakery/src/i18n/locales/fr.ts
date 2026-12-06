@@ -246,7 +246,7 @@ const fr = {
     address: "123 Baker Street",
     weekdays: "Lundi \u2013 Samedi\u00a0: 7h \u2013 19h",
     sunday: "Dimanche\u00a0: 8h \u2013 17h",
-    copyright: "\u00a9 {{year}} Pretzel Day Bakery. Tous droits réservés.",
+    credit: "Créé par <profile>{{name}}</profile> · Open source sous <license>licence MIT</license>",
     disclaimer: "Projet de fan inspiré de The Office. Non affilié à NBCUniversal.",
     builtWithReplit: "Créé avec Replit",
   },
