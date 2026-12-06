@@ -264,6 +264,7 @@ const ar = {
     sunday: 'الأحد: ٨ص – ٥م',
     copyright: '© {{year}} مخبز بريتزل داي. جميع الحقوق محفوظة.',
     disclaimer: "مشروع من المعجبين مستوحى من مسلسل The Office، وغير تابع لشركة NBCUniversal.",
+    builtWithReplit: "تم إنشاؤه باستخدام Replit",
   },
   findUs: {
     badge: 'فروعنا في سكرانتون',

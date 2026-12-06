@@ -3,6 +3,10 @@ import { test, expect, type Page } from '@playwright/test';
 // Keep tests hermetic: map tiles come from openstreetmap.org.
 test.beforeEach(async ({ page }) => {
   await page.route(/tile\.openstreetmap\.org/, (route) => route.abort());
+  // Third-party badge image: stub it so runs don't depend on replit.com.
+  await page.route(/replit\.com\/badge/, (route) =>
+    route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="147" height="36"/>' }),
+  );
 });
 
 async function noPageErrors(page: Page) {
@@ -96,4 +100,13 @@ test('deep links get the GitHub Pages-style 404 fallback document', async ({ req
   const res = await request.get('menu/56');
   expect(res.status()).toBe(404);
   expect(await res.text()).toContain('<div id="root"></div>');
+});
+
+test('footer shows the Built with Replit badge with a translated name', async ({ page }) => {
+  await page.goto('');
+  const badge = page.getByTestId('link-built-with-replit');
+  await expect(badge).toHaveAttribute('href', 'https://replit.com');
+  await expect(badge.locator('img')).toHaveAttribute('alt', 'Built with Replit');
+  await page.getByTestId('button-lang-fr').click();
+  await expect(badge.locator('img')).toHaveAttribute('alt', 'Créé avec Replit');
 });

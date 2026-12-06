@@ -248,6 +248,7 @@ const en = {
     sunday: 'Sunday: 8am – 5pm',
     copyright: '© {{year}} Pretzel Day Bakery. All rights reserved.',
     disclaimer: "A fan project inspired by The Office. Not affiliated with NBCUniversal.",
+    builtWithReplit: "Built with Replit",
   },
   findUs: {
     badge: 'Scranton Locations',

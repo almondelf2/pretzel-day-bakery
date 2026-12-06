@@ -248,6 +248,7 @@ const fr = {
     sunday: "Dimanche\u00a0: 8h \u2013 17h",
     copyright: "\u00a9 {{year}} Pretzel Day Bakery. Tous droits réservés.",
     disclaimer: "Projet de fan inspiré de The Office. Non affilié à NBCUniversal.",
+    builtWithReplit: "Créé avec Replit",
   },
   findUs: {
     badge: "Emplacements à Scranton",

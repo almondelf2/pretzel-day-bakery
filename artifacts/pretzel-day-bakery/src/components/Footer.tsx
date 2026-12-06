@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { BrandLogo } from '@/components/BrandLogo';
+import { BuiltWithReplit } from '@/components/BuiltWithReplit';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -54,7 +55,10 @@ export function Footer() {
 
         <div className="mt-10 pt-6 border-t border-border/40 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-xs text-muted-foreground">
           <p>{t('footer.copyright', { year })}</p>
-          <p>{t('footer.disclaimer')}</p>
+          <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <p>{t('footer.disclaimer')}</p>
+            <BuiltWithReplit />
+          </div>
         </div>
       </div>
     </footer>
