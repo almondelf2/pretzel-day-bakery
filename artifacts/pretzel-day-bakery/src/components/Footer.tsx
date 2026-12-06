@@ -1,11 +1,17 @@
 import { Link } from 'wouter';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { BrandLogo } from '@/components/BrandLogo';
 import { BuiltWithReplit } from '@/components/BuiltWithReplit';
 
+// Matches the copyright holder in LICENSE (MIT).
+const AUTHOR = 'almondelf2';
+const AUTHOR_URL = 'https://github.com/almondelf2';
+const LICENSE_URL = 'https://github.com/almondelf2/pretzel-day-bakery/blob/prod/LICENSE';
+const linkClass =
+  'underline underline-offset-2 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm';
+
 export function Footer() {
   const { t } = useTranslation();
-  const year = new Date().getFullYear();
 
   return (
     <footer className="w-full border-t border-border/40 bg-muted/30 mt-auto">
@@ -54,7 +60,16 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-border/40 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-xs text-muted-foreground">
-          <p>{t('footer.copyright', { year })}</p>
+          <p data-testid="text-footer-credit">
+            <Trans
+              i18nKey="footer.credit"
+              values={{ name: AUTHOR }}
+              components={{
+                profile: <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer" className={linkClass} />,
+                license: <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer" className={linkClass} />,
+              }}
+            />
+          </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
             <p>{t('footer.disclaimer')}</p>
             <BuiltWithReplit />
