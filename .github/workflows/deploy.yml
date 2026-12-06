@@ -3,6 +3,9 @@ name: Deploy Pretzel Day Bakery to GitHub Pages
 on:
   push:
     branches: ["prod"]
+  # Type-check and build every PR into prod; only pushes to prod deploy.
+  pull_request:
+    branches: ["prod"]
   workflow_dispatch:
 
 permissions:
@@ -11,23 +14,24 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
+      # Version comes from "packageManager" in package.json, so CI matches local
+      # installs and honours pnpm 10 settings in pnpm-workspace.yaml
+      # (minimumReleaseAge, overrides, onlyBuiltDependencies).
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 9
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: "pnpm"
@@ -35,18 +39,39 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Type-check
+        run: pnpm --filter @workspace/pretzel-day-bakery run typecheck
+
       - name: Build Bakery Site
         env:
           PORT: 5000
           BASE_PATH: /pretzel-day-bakery/
-        run: pnpm --filter @workspace/kanz-bakery run build
+        run: pnpm --filter @workspace/pretzel-day-bakery run build
+
+      - name: Install Playwright browser
+        run: pnpm --filter @workspace/pretzel-day-bakery exec playwright install --with-deps chromium
+
+      # Serves the build like GitHub Pages (404.html fallback) and checks every
+      # route, cart persistence, translations and key accessibility behaviour.
+      - name: Smoke tests
+        run: pnpm --filter @workspace/pretzel-day-bakery run test:e2e
+
+      - name: Upload Playwright traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces
+          path: artifacts/pretzel-day-bakery/test-results
+          retention-days: 7
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: ./artifacts/kanz-bakery/dist/public
+          path: ./artifacts/pretzel-day-bakery/dist/public
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -55,4 +80,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

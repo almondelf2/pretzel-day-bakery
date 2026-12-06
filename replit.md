@@ -4,10 +4,10 @@ A multilingual, frontend-only bakery demo for browsing pretzels and previewing a
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/kanz-bakery run dev` — run the website
+- `pnpm --filter @workspace/pretzel-day-bakery run dev` — run the website
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm --filter @workspace/kanz-bakery run typecheck` — typecheck the website
-- `pnpm --filter @workspace/kanz-bakery run build` — build the static website
+- `pnpm --filter @workspace/pretzel-day-bakery run typecheck` — typecheck the website
+- `pnpm --filter @workspace/pretzel-day-bakery run build` — build the static website
 
 ## Stack
 
@@ -17,14 +17,14 @@ A multilingual, frontend-only bakery demo for browsing pretzels and previewing a
 
 ## Where things live
 
-- `artifacts/kanz-bakery/src/pages/` — website pages
-- `artifacts/kanz-bakery/src/data/menu.ts` — bundled menu and category catalog
-- `artifacts/kanz-bakery/src/i18n/locales/` — English, French, and Arabic copy
+- `artifacts/pretzel-day-bakery/src/pages/` — website pages
+- `artifacts/pretzel-day-bakery/src/data/menu.ts` — bundled menu and category catalog
+- `artifacts/pretzel-day-bakery/src/i18n/locales/` — English, French, and Arabic copy
 
 ## Architecture decisions
 
 - The site is a static demo. Menu data ships with the app and requires no server.
-- Cart state stays in memory for the current browser session only.
+- The demo cart is saved in localStorage (`pretzel-day-cart`) and validated against the menu on load.
 - Order and review submission are intentionally unavailable.
 
 ## Product
